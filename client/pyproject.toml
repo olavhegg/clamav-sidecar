@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clamav-client"
+version = "0.1.0"
+description = "Python client for ClamAV daemon (clamd) over TCP"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Olav Heggelund"}]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.23"]
