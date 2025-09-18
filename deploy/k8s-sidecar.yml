@@ -1,0 +1,33 @@
+# Example: Pod with ClamAV sidecar
+apiVersion: v1
+kind: Pod
+metadata:
+  name: app-with-clamav
+spec:
+  containers:
+    - name: app
+      image: your-app:latest
+      env:
+        - name: CLAMD_HOST
+          value: "localhost"
+        - name: CLAMD_PORT
+          value: "3310"
+
+    - name: clamav
+      image: ghcr.io/olavhegg/clamav-sidecar:latest
+      ports:
+        - containerPort: 3310
+      resources:
+        requests:
+          memory: "512Mi"
+          cpu: "250m"
+        limits:
+          memory: "1Gi"
+          cpu: "500m"
+      volumeMounts:
+        - name: clamav-db
+          mountPath: /var/lib/clamav
+
+  volumes:
+    - name: clamav-db
+      emptyDir: {}
