@@ -30,7 +30,7 @@ class ClamAVScanner:
         self,
         host: str = "localhost",
         port: int = 3310,
-        timeout: float = 120.0,
+        timeout: float = 300.0,
         chunk_size: int = 8192,
     ):
         self.host = host
