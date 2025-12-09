@@ -1,0 +1,20 @@
+services:
+  clamav:
+    build: ./sidecar
+    ports:
+      - "3310:3310"
+    volumes:
+      - clamav-db:/var/lib/clamav
+    restart: unless-stopped
+
+  # Example: your app with clamav sidecar
+  # app:
+  #   build: ./your-app
+  #   depends_on:
+  #     - clamav
+  #   environment:
+  #     - CLAMD_HOST=clamav
+  #     - CLAMD_PORT=3310
+
+volumes:
+  clamav-db:
