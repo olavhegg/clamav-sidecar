@@ -11,4 +11,5 @@ RUN chmod +x /healthcheck.sh
 HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
   CMD /healthcheck.sh
 
+# clamd listens here
 EXPOSE 3310
