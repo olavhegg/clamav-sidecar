@@ -11,7 +11,7 @@ from .scanner import ScanResult
 
 
 class AsyncClamAVScanner:
-    def __init__(self, host: str = "localhost", port: int = 3310, timeout: float = 300.0):
+    def __init__(self, host: str = "localhost", port: int = 3310, timeout: float = 300.0, chunk_size: int = 8192):
         self.host = host
         self.port = port
         self.timeout = timeout
@@ -45,7 +45,7 @@ class AsyncClamAVScanner:
             await writer.drain()
 
             with open(path, "rb") as f:
-                while chunk := f.read(8192):
+                while chunk := f.read(self.chunk_size):
                     writer.write(struct.pack(">I", len(chunk)))
                     writer.write(chunk)
                     await writer.drain()
