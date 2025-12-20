@@ -37,3 +37,9 @@ def test_file_not_found():
     result = scanner.scan_file("/nonexistent/file.exe")
     assert result.scanned is False
     assert "not found" in result.error
+
+
+def test_parse_response_empty():
+    result = ClamAVScanner._parse_response(b"", 10.0)
+    assert result.scanned is False
+    assert result.error is not None
